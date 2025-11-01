@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+.page2 {
+    transform-origin: right;
+    transition: transform 1s ease;
+    transform: rotateY(180deg);
+}
