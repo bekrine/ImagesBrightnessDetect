@@ -1,44 +1,79 @@
 import { useState } from 'react'
 import './App.css'
 
-import polygon from './assets/images/polygon-dark-teal.svg'
-import triangle from './assets/images/triangle.svg'
-import star from './assets/images/star.svg'
-import whiteImage from './assets/images/whiteImage.jpeg'
-import blue from './assets/images/blue.png'
-import purple from './assets/images/pruple.png'
-import testColor from './assets/images/testcolor.png'
-import black from './assets/images/black.jpg'
-import litedark from './assets/images/lite-darck.jpg'
-import liteGray from './assets/images/lithegray.jpg'
-import medGray from './assets/images/meduim-gray.jpg'
 
 import { ImagesBrightnesseDetect } from './imageBrithnesDetecion/ImagesBrightnesseDetect'
 
 function App() {
    const [isSvg, setIsSvg] = useState<number[]>([]);
+ const [imageInfo, setImageInfo] = useState<any>(null);
 
-   const images = [medGray, liteGray, polygon, triangle, star, whiteImage, blue, testColor, purple, black, litedark]
+   const handleImageUpload=(e:React.ChangeEvent<HTMLInputElement>)=>{
+         const file=e.target?.files?.[0]
+         if(!file)return
+         const src= URL.createObjectURL(file)
+          setImageInfo({
+          name: file.name,
+          type: file.type,
+          src: src,
+        });
+   }
+  
 
    return (
     
-      <div className="min-h-screen bg-gray-100 py-10 px-6">
-         <h1 className="text-3xl font-bold text-gray-800 text-center mb-8">
-            🧠 Image Brightness Detection Demo
-         </h1>
-         <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-gray-50 to-gray-200 p-6">
+      <div className="w-full max-w-md bg-white/80 backdrop-blur-lg border border-gray-200 shadow-xl rounded-2xl p-6 transition-all duration-300 hover:shadow-2xl">
+        <h1 className="text-2xl font-bold text-center mb-2 text-gray-800">
+          🖼️ Image Brightness Analyzer
+        </h1>
+        <p className="text-center text-gray-500 text-sm mb-6">
+          Upload an image to automatically detect how bright or dark it is.
+        </p>
+        <label
+          htmlFor="fileUpload"
+          className="flex items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-blue-400 hover:bg-blue-50/50 transition"
+        >
+          <span className="text-gray-500 text-sm">
+            📤 Click or drag your image here
+          </span>
+          <input
+            id="fileUpload"
+            type="file"
+            accept="image/*"
+            onChange={handleImageUpload}
+            className="hidden"
+          />
+        </label>
+        {imageInfo && (
+          <div className="mt-6 flex flex-col items-center text-center space-y-4">
+            <ImagesBrightnesseDetect
+              index={1}
+              setIsSvg={setIsSvg}
+              src={imageInfo.src}
+            />
 
-            {
-               images.map((i, n) => (
+            <div className="text-gray-700 space-y-1">
+              <p>
+                <strong>📁 Name:</strong> {imageInfo.name}
+              </p>
+              <p>
+                <strong>🧾 Type:</strong> {imageInfo.type}
+              </p>
+            </div>
 
-                  < ImagesBrightnesseDetect src={i} index={n}  setIsSvg={setIsSvg} />
-               ))
-            }
-         </div>
-          <footer className="mt-12 text-center text-sm text-gray-500">
-        Built with React + Tailwind CSS
-      </footer>
+            <p className="text-xs text-gray-400 italic">
+              ⚡ Automatically analyzed using canvas pixel brightness
+            </p>
+          </div>
+        )}
       </div>
+
+      <footer className="mt-8 text-center text-gray-400 text-sm">
+        Built with <span className="text-blue-500 font-medium">React</span> ⚛️ +{" "}
+        <span className="text-sky-500 font-medium">Tailwind CSS</span> 💨
+      </footer>
+    </div>
    )
 }
 

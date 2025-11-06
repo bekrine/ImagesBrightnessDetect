@@ -16,7 +16,7 @@ export const ImagesBrightnesseDetect = ({ src, index, setIsSvg }:
         const ctx = sharedCanvas.getContext("2d");
 
         const isSvg = src.endsWith('.svg') || src.startsWith('data:image/svg')
-        console.log(src)
+        
         const loadAndAnalyze = async () => {
 
             if (isSvg) {
@@ -38,41 +38,50 @@ export const ImagesBrightnesseDetect = ({ src, index, setIsSvg }:
         loadAndAnalyze();
     }, [src]);
 
-    const getBrightnessLabel = (brightness: number) => {
-        if (brightness <= 63) return { label: "Dark", color: "bg-gray-800 text-white" };
-        if (brightness <= 127)
-            return { label: "Dark-Medium", color: "bg-purple-600 text-white" };
-        if (brightness <= 191)
-            return { label: "Medium-Light", color: "bg-blue-400 text-white" };
-        return { label: "Light-White", color: "bg-pink-300 text-black" };
-    };
+   const getBrightnessLabel = (brightness: number) => {
+    if (brightness <= 63) return { label: "Dark", color: "from-gray-800 to-gray-600" };
+    if (brightness <= 127)
+      return { label: "Dark-Medium", color: "from-purple-700 to-purple-500" };
+    if (brightness <= 191)
+      return { label: "Medium-Light", color: "from-blue-500 to-blue-300" };
+    return { label: "Light-White", color: "from-pink-400 to-pink-200" };
+  };
     
     const brightnessLabel = getBrightnessLabel(brightness);
 
     return (
-        <div className="p-4 rounded-xl shadow-lg bg-gradient-to-tr from-gray-50 to-gray-200 flex flex-col items-center gap-3">
-            <div className="relative w-[120px] h-[120px] flex items-center justify-center bg-gray-100 rounded-xl overflow-hidden">
-                <img
-                    ref={imgRef}
-                    src={src}
-                    alt="preview"
-                    className={`max-w-full max-h-full object-contain `}
-                />
-            </div>
-            <span
-                className={`mt-3 px-3 py-1 text-sm font-semibold rounded-full ${brightnessLabel.color
-                    }`}
-            >
-                {brightnessLabel.label}
-            </span>
-            <div className="w-32 h-2 bg-gray-200 rounded-full overflow-hidden">
-                <div
-                    className="h-full bg-yellow-400 transition-all duration-500"
-                    style={{ width: `${(brightness / 255) * 100}%` }}
-                />
-            </div>
-            <span className="text-sm text-gray-600">Brightness: {Math.floor(brightness)}</span>
-        </div>
+         <div className="p-6 rounded-2xl bg-white/80 backdrop-blur-lg shadow-[0_8px_30px_rgb(0,0,0,0.05)] border border-gray-100 flex flex-col items-center transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_10px_40px_rgb(0,0,0,0.08)]">
+      
+      <div className="relative w-[140px] h-[140px] flex items-center justify-center bg-gradient-to-tr from-gray-50 to-gray-200 rounded-xl overflow-hidden border border-gray-100">
+        <img
+          ref={imgRef}
+          src={src}
+          alt="preview"
+          className="max-w-full max-h-full object-contain transition-transform duration-500 hover:scale-110"
+        />
+      </div>
+
+     
+      
+      <div
+        className={`mt-4 px-4 py-1 text-sm font-semibold rounded-full text-white bg-gradient-to-r ${brightnessLabel.color} shadow-md`}
+      >
+        {brightnessLabel.label}
+      </div>
+
+     
+      <div className="w-40 h-3 mt-4 rounded-full bg-gray-200 overflow-hidden">
+        <div
+          className="h-full bg-gradient-to-r from-yellow-300 to-yellow-500 transition-all duration-700"
+          style={{ width: `${(brightness / 255) * 100}%` }}
+        />
+      </div>
+
+      
+      <span className="mt-2 text-sm font-medium text-gray-700 tracking-wide">
+        Brightness: <span className="text-gray-900">{Math.floor(brightness)}</span>
+      </span>
+    </div>
     )
 }
 
